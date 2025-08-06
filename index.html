@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Pohon Kota Blitar - Dasbor Penelitian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .nav-link {
+            transition: color 0.3s;
+        }
+        .nav-link.active {
+            color: #16a34a; /* green-600 */
+            font-weight: 700;
+        }
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(243, 244, 246, 1)), url('https://images.unsplash.com/photo-1542314831-068cd1dbb563?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header & Navigasi -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-900">
+                <span class="text-green-600">Hijau</span>Blitar
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link active" onclick="showPage('home', this)">Beranda</a>
+                <a href="#dashboard" class="nav-link" onclick="showPage('dashboard', this)">Dasbor Analisis</a>
+                <a href="#gallery" class="nav-link" onclick="showPage('gallery', this)">Galeri Pohon</a>
+                <a href="#about" class="nav-link" onclick="showPage('about', this)">Tentang Penelitian</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col space-y-4">
+             <a href="#home" class="nav-link active" onclick="showPage('home', this)">Beranda</a>
+             <a href="#dashboard" class="nav-link" onclick="showPage('dashboard', this)">Dasbor Analisis</a>
+             <a href="#gallery" class="nav-link" onclick="showPage('gallery', this)">Galeri Pohon</a>
+             <a href="#about" class="nav-link" onclick="showPage('about', this)">Tentang Penelitian</a>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- Halaman Beranda -->
+        <div id="home" class="page">
+            <section class="hero-bg pt-20 pb-16">
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight">Analisis Ekologis Pohon Peneduh Jalan Kota Blitar</h1>
+                    <p class="mt-4 text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
+                        Sebuah evaluasi komprehensif untuk mendukung perencanaan kota yang lebih resilien dan berkelanjutan.
+                    </p>
+                    <a href="#dashboard" onclick="showPage('dashboard', document.querySelector('a[href=\'#dashboard\']'))" class="mt-8 inline-block bg-green-600 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-green-700 transition-transform transform hover:scale-105">
+                        Lihat Dasbor Analisis
+                    </a>
+                </div>
+            </section>
+            <section class="py-16 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                         <h2 class="text-3xl font-bold text-gray-900">Temuan Utama dalam Angka</h2>
+                         <p class="text-gray-600 mt-2">Data sensus 2025 memberikan gambaran jelas mengenai kondisi saat ini.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg text-center transform hover:-translate-y-2 transition-transform">
+                            <p class="text-6xl font-bold text-green-600">8.299</p>
+                            <p class="text-xl font-semibold text-gray-600 mt-2">Total Pohon Dikelola</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-lg text-center transform hover:-translate-y-2 transition-transform">
+                            <p class="text-6xl font-bold text-green-600">47</p>
+                            <p class="text-xl font-semibold text-gray-600 mt-2">Total Jenis Ditemukan</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-lg text-center transform hover:-translate-y-2 transition-transform">
+                            <p class="text-6xl font-bold text-yellow-600">67%</p>
+                            <p class="text-xl font-semibold text-gray-600 mt-2">Dikuasai oleh 4 Jenis</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Halaman Dasbor Analisis -->
+        <div id="dashboard" class="page hidden">
+            <div class="container mx-auto px-6 py-16">
+                 <div class="text-center mb-12">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Dasbor Analisis Ekologis</h1>
+                    <p class="text-gray-600 mt-2 max-w-3xl mx-auto">Visualisasi data untuk memahami struktur komunitas pohon di Kota Blitar.</p>
+                </div>
+                <!-- Scorecard Indeks -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-md text-center">
+                        <h3 class="text-lg font-semibold text-gray-500">Kekayaan Jenis (Margalef)</h3>
+                        <p class="text-4xl font-bold text-green-600 mt-2">5.10</p>
+                        <p class="mt-2 px-3 py-1 text-sm font-semibold text-green-800 bg-green-100 rounded-full inline-block">Tinggi</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-md text-center">
+                        <h3 class="text-lg font-semibold text-gray-500">Keanekaragaman (Shannon)</h3>
+                        <p class="text-4xl font-bold text-yellow-600 mt-2">2.25</p>
+                        <p class="mt-2 px-3 py-1 text-sm font-semibold text-yellow-800 bg-yellow-100 rounded-full inline-block">Sedang</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-md text-center">
+                        <h3 class="text-lg font-semibold text-gray-500">Kemerataan (Evenness)</h3>
+                        <p class="text-4xl font-bold text-orange-600 mt-2">0.58</p>
+                        <p class="mt-2 px-3 py-1 text-sm font-semibold text-orange-800 bg-orange-100 rounded-full inline-block">Sedang</p>
+                    </div>
+                </div>
+                <!-- Grafik -->
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-8">
+                    <div class="lg:col-span-3 bg-white p-6 rounded-2xl shadow-md">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Komposisi 15 Spesies Teratas</h3>
+                        <div class="h-96"><canvas id="barChart"></canvas></div>
+                    </div>
+                    <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-md">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Proporsi Dominansi</h3>
+                        <div class="h-96 flex items-center justify-center"><canvas id="donutChart"></canvas></div>
+                    </div>
+                </div>
+                <!-- Matriks Portofolio -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-md">
+                    <div class="text-left mb-6">
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-900">Matriks Portofolio Rekomendasi</h3>
+                        <p class="text-gray-600 mt-1">Pemetaan jenis pohon berdasarkan jumlah populasi dan tingkat kesesuaian ekologis.</p>
+                    </div>
+                    <div class="h-[60vh]"><canvas id="portfolioChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Galeri Pohon -->
+        <div id="gallery" class="page hidden">
+            <div class="container mx-auto px-6 py-16">
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Galeri Pohon Kota Blitar</h1>
+                    <p class="text-gray-600 mt-2 max-w-3xl mx-auto">Kenali 47 jenis pohon yang menghiasi jalanan kota kita.</p>
+                </div>
+                <div class="mb-8 flex justify-center">
+                    <div class="flex space-x-2 p-1 bg-gray-200 rounded-full">
+                        <button class="filter-btn active" onclick="filterGallery('all', this)">Semua</button>
+                        <button class="filter-btn" onclick="filterGallery('Tinggi', this)">Kesesuaian Tinggi</button>
+                        <button class="filter-btn" onclick="filterGallery('Sedang', this)">Kesesuaian Sedang</button>
+                        <button class="filter-btn" onclick="filterGallery('Rendah', this)">Kesesuaian Rendah</button>
+                    </div>
+                </div>
+                <div id="tree-gallery-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    <!-- Kartu Pohon akan di-generate oleh JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Tentang Penelitian -->
+        <div id="about" class="page hidden">
+            <div class="container mx-auto px-6 py-16">
+                <div class="max-w-3xl mx-auto">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-12">Tentang Penelitian</h1>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-md mb-8">
+                        <h2 class="text-2xl font-bold mb-4">Abstrak</h2>
+                        <p class="text-gray-700 leading-relaxed">
+                            Penghijauan kota merupakan strategi penting untuk meningkatkan kualitas lingkungan, namun seringkali implementasinya tidak disertai evaluasi ekologis yang memadai untuk menjamin keberlanjutannya. Penelitian ini bertujuan untuk melakukan evaluasi komprehensif terhadap struktur komunitas pohon peneduh jalan di Kota Blitar dengan menganalisis tingkat keanekaragaman hayati, kesesuaian ekologis setiap jenis, proporsi komposisi spesies lokal, dan potensi risiko ekologis. Metode sensus diterapkan pada seluruh populasi pohon (N=8.299 individu; S=47 jenis) yang dikelola oleh Dinas Lingkungan Hidup. Hasil menunjukkan kekayaan jenis tergolong tinggi (DMg = 5,10), namun keanekaragaman secara keseluruhan hanya berada pada tingkat sedang (H' = 2,25) dengan kemerataan sedang (E = 0,58). Ditemukan adanya dominansi fungsional oleh empat spesies utama yang menyusun mayoritas populasi. Disimpulkan bahwa meskipun kaya akan variasi jenis, struktur komunitas pohon rentan akibat ketergantungan tinggi pada sejumlah kecil spesies. Rekomendasi difokuskan pada diversifikasi penanaman dengan memprioritaskan spesies lokal yang memiliki kesesuaian ekologis tinggi.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-md">
+                        <h2 class="text-2xl font-bold mb-4">Daftar Pustaka</h2>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Ikin, K., et al. (2013). The influence of native versus exotic streetscape vegetation...</li>
+                            <li>Indriani, D. P., et al. (2009). Keanekaragaman spesies tumbuhan pada kawasan mangrove...</li>
+                            <li>Kartasapoetra, A. G. (2000). Ilmu Iklim.</li>
+                            <li>Kent, M. (2012). Vegetation Description and Data Analysis...</li>
+                            <li>Mawazin, & Subiakto, A. (2013). Keanekaragaman dan komposisi jenis permudaan alam...</li>
+                            <li>Pataki, D. E., et al. (2021). The benefits and limits of urban tree planting...</li>
+                            <li>Santamour Jr., F. S. (1990). Trees for urban planting: Diversity, uniformity, and common sense.</li>
+                            <li>Sukarman, et al. (2012). Tanah-tanah Pertanian di Indonesia.</li>
+                            <li>Suprapto. (2014). Indeks keanekaragaman jenis ikan demersal...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2025 Proyek Penelitian Hijau Blitar. Semua data berdasarkan sensus lapangan.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Data dan Logika JavaScript
+        const allTreeData = [
+            { name: 'Angsana / Sonokembang', scientific: 'Pterocarpus indicus', suitability: 'Sedang', img: 'angsana.jpg' },
+            { name: 'Asam Jawa', scientific: 'Tamarindus indica', suitability: 'Tinggi', img: 'asam_jawa.jpg' },
+            { name: 'Asam Londo', scientific: 'Pithecellobium dulce', suitability: 'Sedang', img: 'asam_londo.jpg' },
+            { name: 'Beringin', scientific: 'Ficus benjamina', suitability: 'Rendah', img: 'beringin.jpg' },
+            { name: 'Bintaro', scientific: 'Cerbera manghas', suitability: 'Rendah', img: 'bintaro.jpg' },
+            { name: 'Bungur', scientific: 'Lagerstroemia speciosa', suitability: 'Tinggi', img: 'bungur.jpg' },
+            { name: 'Cemara', scientific: 'Casuarina equisetifolia', suitability: 'Rendah', img: 'cemara.jpg' },
+            { name: 'Dadap Merah', scientific: 'Erythrina crista-galli', suitability: 'Rendah', img: 'dadap.jpg' },
+            { name: 'Flamboyan', scientific: 'Delonix regia', suitability: 'Sedang', img: 'flamboyan.jpg' },
+            { name: 'Gmelina / Jati Putih', scientific: 'Gmelina arborea', suitability: 'Sedang', img: 'gmelina.jpg' },
+            { name: 'Glodok Tiang', scientific: 'Polyalthia longifolia', suitability: 'Rendah', img: 'glodok.jpg' },
+            { name: 'Jati', scientific: 'Tectona grandis', suitability: 'Sedang', img: 'jati.jpg' },
+            { name: 'Johar', scientific: 'Senna siamea', suitability: 'Sedang', img: 'johar.jpg' },
+            { name: 'Kalpataru', scientific: 'Ficus religiosa', suitability: 'Rendah', img: 'kalpataru.jpg' },
+            { name: 'Kayu Putih', scientific: 'Melaleuca leucadendra', suitability: 'Tinggi', img: 'kayuputih.jpg' },
+            { name: 'Kenanga', scientific: 'Cananga odorata', suitability: 'Sedang', img: 'kenanga.jpg' },
+            { name: 'Kesambi', scientific: 'Schleichera oleosa', suitability: 'Tinggi', img: 'kesambi.jpg' },
+            { name: 'Ketepeng', scientific: 'Senna alata', suitability: 'Rendah', img: 'ketepeng.jpg' },
+            { name: 'Kupu-kupu', scientific: 'Bauhinia purpurea', suitability: 'Sedang', img: 'kupu_kupu.jpg' },
+            { name: 'Mahoni', scientific: 'Swietenia mahagoni', suitability: 'Tinggi', img: 'mahoni.jpg' },
+            { name: 'Majapahit', scientific: 'Crescentia cujete', suitability: 'Rendah', img: 'majapahit.jpg' },
+            { name: 'Mimba', scientific: 'Azadirachta indica', suitability: 'Tinggi', img: 'mimba.jpg' },
+            { name: 'Mlinjo', scientific: 'Gnetum gnemon', suitability: 'Tinggi', img: 'mlinjo.jpg' },
+            { name: 'Nyamplung', scientific: 'Calophyllum inophyllum', suitability: 'Tinggi', img: 'nyamplung.jpg' },
+            { name: 'Palem Bajing', scientific: 'Caryota mitis', suitability: 'Rendah', img: 'palem.jpg' },
+            { name: 'Palem Raja', scientific: 'Roystonea regia', suitability: 'Rendah', img: 'palem.jpg' },
+            { name: 'Pinisium / Soga', scientific: 'Peltophorum pterocarpum', suitability: 'Tinggi', img: 'pinisium.jpg' },
+            { name: 'Pinus', scientific: 'Pinus merkusii', suitability: 'Sedang', img: 'pinus.jpg' },
+            { name: 'Pule', scientific: 'Alstonia scholaris', suitability: 'Sedang', img: 'pule.jpg' },
+            { name: 'Randu Alas / Kapuk', scientific: 'Ceiba pentandra', suitability: 'Rendah', img: 'randu.jpg' },
+            { name: 'Saga Pohon / Segawe', scientific: 'Adenanthera pavonina', suitability: 'Tinggi', img: 'saga.jpg' },
+            { name: 'Sikat Botol', scientific: 'Callistemon sp.', suitability: 'Rendah', img: 'sikat_botol.jpg' },
+            { name: 'Sonokeling', scientific: 'Dalbergia latifolia', suitability: 'Tinggi', img: 'sonokeling.jpg' },
+            { name: 'Kecrutan / Spathodea', scientific: 'Spathodea campanulata', suitability: 'Rendah', img: 'kecrutan.jpg' },
+            { name: 'Tabebuya', scientific: 'Handroanthus sp.', suitability: 'Sedang', img: 'tabebuya.jpg' },
+            { name: 'Tanjung', scientific: 'Mimusops elengi', suitability: 'Tinggi', img: 'tanjung.jpg' },
+            { name: 'Trembesi / Saman', scientific: 'Samanea saman', suitability: 'Sedang', img: 'trembesi.jpg' },
+            { name: 'Waru', scientific: 'Hibiscus tiliaceus', suitability: 'Sedang', img: 'waru.jpg' },
+            // Menambahkan jenis lain dari data untuk melengkapi 47 jenis
+            { name: 'Menur', scientific: 'Jasminum sambac', suitability: 'Rendah', img: 'placeholder.png' },
+            { name: 'Gmelina', scientific: 'Gmelina arborea', suitability: 'Sedang', img: 'placeholder.png' },
+            { name: 'Waru Merah', scientific: 'Hibiscus acetosella', suitability: 'Sedang', img: 'placeholder.png' },
+        ];
+
+        // Navigasi
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function showPage(pageId, clickedLink) {
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.querySelectorAll(`a[href="#${pageId}"]`).forEach(link => {
+                link.classList.add('active');
+            });
+
+            window.scrollTo(0, 0);
+
+            if (pageId === 'dashboard') {
+                renderCharts();
+            }
+             if (pageId === 'gallery') {
+                renderGallery('all');
+            }
+            if(mobileMenu.classList.contains('hidden') === false) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // Logika Galeri
+        const galleryContainer = document.getElementById('tree-gallery-container');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderGallery(filter) {
+            galleryContainer.innerHTML = '';
+            const filteredData = filter === 'all' ? allTreeData : allTreeData.filter(tree => tree.suitability === filter);
+            
+            filteredData.forEach(tree => {
+                const suitabilityColor = {
+                    'Tinggi': 'bg-green-100 text-green-800',
+                    'Sedang': 'bg-yellow-100 text-yellow-800',
+                    'Rendah': 'bg-red-100 text-red-800'
+                };
+                const card = `
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-1 transition-transform">
+                        <img class="h-40 w-full object-cover" src="https://placehold.co/400x300/a7c4a0/4f6f4d?text=${tree.name.replace(' / ', '%0A')}" alt="Gambar ${tree.name}">
+                        <div class="p-4">
+                            <h4 class="text-lg font-bold">${tree.name}</h4>
+                            <p class="text-sm text-gray-500 italic">${tree.scientific}</p>
+                            <div class="mt-3">
+                                <span class="px-2 py-1 text-xs font-semibold rounded-full ${suitabilityColor[tree.suitability]}">
+                                    Kesesuaian: ${tree.suitability}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                galleryContainer.innerHTML += card;
+            });
+        }
+        
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.add('px-4', 'py-2', 'rounded-full', 'font-semibold', 'text-sm', 'transition-colors');
+            if(!btn.classList.contains('active')) {
+                btn.classList.add('text-gray-600', 'bg-transparent');
+            }
+        });
+        document.querySelector('.filter-btn.active').classList.add('bg-green-600', 'text-white');
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-green-600', 'text-white');
+                    b.classList.add('text-gray-600', 'bg-transparent');
+                });
+                this.classList.add('active', 'bg-green-600', 'text-white');
+                this.classList.remove('text-gray-600', 'bg-transparent');
+            });
+        });
+
+
+        // Logika Chart
+        let chartsRendered = false;
+        function renderCharts() {
+            if (chartsRendered) return;
+            const treeCountData = [
+                { label: 'Glodok', count: 2554 }, { label: 'Tabebuya', count: 1219 },
+                { label: 'Kecrutan', count: 886 }, { label: 'Tanjung', count: 797 },
+                { label: 'Bungur', count: 541 }, { label: 'Mahoni', count: 391 },
+                { label: 'Tabebuya Kuning', count: 338 }, { label: 'Palem Bajing', count: 311 },
+                { label: 'Sonokembang', count: 285 }, { label: 'Saman', count: 272 },
+                { label: 'Ketepeng Kencana', count: 97 }, { label: 'Palem Raja', count: 94 },
+                { label: 'Kupu-kupu', count: 89 }, { label: 'Waru', count: 57 },
+                { label: 'Pule', count: 50 },
+            ];
+            const portfolioData = [
+                { x: 6, y: 3, label: 'Nyamplung', pop: 6 }, { x: 5, y: 3, label: 'Mlinjo', pop: 5 },
+                { x: 15, y: 3, label: 'Kesambi', pop: 15 }, { x: 4, y: 3, label: 'Sonokeling', pop: 4 },
+                { x: 2, y: 3, label: 'Kayuputih', pop: 2 }, { x: 15, y: 3, label: 'Mimbo', pop: 15 },
+                { x: 7, y: 3, label: 'Asam Jawa', pop: 7 }, { x: 797, y: 3, label: 'Tanjung', pop: 797 },
+                { x: 541, y: 3, label: 'Bungur', pop: 541 }, { x: 391, y: 3, label: 'Mahoni', pop: 391 },
+                { x: 33, y: 3, label: 'Pinisium', pop: 33 }, { x: 2554, y: 1.5, label: 'Glodok', pop: 2554 },
+                { x: 1219, y: 2, label: 'Tabebuya', pop: 1219 }, { x: 285, y: 2, label: 'Sonokembang (Angsana)', pop: 285 },
+                { x: 272, y: 2, label: 'Saman (Trembesi)', pop: 272 }, { x: 311, y: 1.5, label: 'Palem Bajing', pop: 311 },
+                { x: 886, y: 1, label: 'Kecrutan (Spathodea)', pop: 886 }, { x: 11, y: 1, label: 'Beringin', pop: 11 },
+                { x: 1, y: 1, label: 'Bintaro', pop: 1 }, { x: 22, y: 1, label: 'Sikat Botol', pop: 22 },
+            ];
+
+            // Bar Chart
+            new Chart(document.getElementById('barChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: treeCountData.map(d => d.label),
+                    datasets: [{
+                        label: 'Jumlah Individu',
+                        data: treeCountData.map(d => d.count),
+                        backgroundColor: (c) => c.dataIndex < 4 ? 'rgba(22, 163, 74, 0.8)' : 'rgba(156, 163, 175, 0.6)',
+                        borderColor: (c) => c.dataIndex < 4 ? 'rgba(21, 128, 61, 1)' : 'rgba(107, 114, 128, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            // Donut Chart
+            const top4Count = 2554 + 1219 + 886 + 797;
+            const othersCount = 8299 - top4Count;
+            new Chart(document.getElementById('donutChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Glodok', 'Tabebuya', 'Kecrutan', 'Tanjung', '43 Spesies Lainnya'],
+                    datasets: [{
+                        data: [2554, 1219, 886, 797, othersCount],
+                        backgroundColor: ['#16A34A', '#22C55E', '#4ADE80', '#86EFAC', '#E5E7EB'],
+                        borderColor: '#ffffff', borderWidth: 4,
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+
+            // Portfolio Chart
+            const portfolioCtx = document.getElementById('portfolioChart').getContext('2d');
+            new Chart(portfolioCtx, {
+                type: 'scatter',
+                data: { datasets: [{ 
+                    data: portfolioData,
+                    backgroundColor: (c) => {
+                        const item = c.raw;
+                        if (item.y > 2.5 && item.x > 100) return 'rgba(22, 163, 74, 0.7)'; // Pertahankan (Hijau Tua)
+                        if (item.y > 2.5 && item.x <= 100) return 'rgba(74, 222, 128, 0.7)'; // Kembangkan (Hijau Terang)
+                        if (item.y <= 2.5 && item.x > 100) return 'rgba(245, 158, 11, 0.7)'; // Kelola (Kuning)
+                        return 'rgba(239, 68, 68, 0.7)'; // Hindari (Merah)
+                    },
+                    borderColor: (c) => {
+                        const item = c.raw;
+                        if (item.y > 2.5 && item.x > 100) return 'rgba(21, 128, 61, 1)';
+                        if (item.y > 2.5 && item.x <= 100) return 'rgba(34, 197, 94, 1)';
+                        if (item.y <= 2.5 && item.x > 100) return 'rgba(217, 119, 6, 1)';
+                        return 'rgba(220, 38, 38, 1)';
+                    },
+                    pointRadius: (c) => {
+                        const pop = c.raw.pop;
+                        if (pop > 2000) return 22; if (pop > 1000) return 18;
+                        if (pop > 500) return 14; if (pop > 100) return 10; return 6;
+                    },
+                 }] },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, tooltip: { enabled: true, callbacks: { label: (c) => [`Jenis: ${c.raw.label}`, `Jumlah: ${c.raw.pop}`] } } },
+                    scales: {
+                        x: { type: 'logarithmic', title: { display: true, text: 'Jumlah Populasi (Skala Logaritmik)' }, min: 1, max: 4000, ticks: { callback: (v) => (v === 1 || v === 10 || v === 100 || v === 1000) ? v : null } },
+                        y: { title: { display: true, text: 'Tingkat Kesesuaian Ekologis' }, min: 0.5, max: 3.5, ticks: { stepSize: 1, callback: (v) => { if (v === 1) return 'Rendah'; if (v === 2) return 'Sedang'; if (v === 3) return 'Tinggi'; return ''; } } }
+                    }
+                }
+            });
+            chartsRendered = true;
+        }
+
+        // Inisialisasi halaman awal
+        showPage('home', document.querySelector('a[href="#home"]'));
+        renderGallery('all');
+    </script>
+</body>
+</html>
